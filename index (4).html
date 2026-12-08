@@ -1,0 +1,316 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#002d72"><title>Citi Field Security Patrol</title><style>
+:root{font-family:system-ui,Arial;color:#152c47;background:#f2f5fa}*{box-sizing:border-box}body{margin:0}header{background:#002d72;color:white;padding:19px 16px;border-bottom:5px solid #ff5910}header h1{margin:0;font-size:24px}header p{margin:4px 0 0;color:#d8e6ff}main{max-width:1020px;margin:auto;padding:15px}.card{background:white;border:1px solid #d8e1ec;border-radius:14px;padding:17px;margin:0 0 14px;box-shadow:0 2px 8px #001a3a0b}h2{margin:0 0 12px;font-size:19px}h3{font-size:16px;margin:0 0 8px}label{display:block;font-weight:650;margin:11px 0 5px}input,select,textarea{font:inherit;width:100%;padding:11px;border:1px solid #bac8da;border-radius:8px}textarea{min-height:65px}button{font:inherit;background:#002d72;color:white;border:0;border-radius:8px;padding:11px 14px;min-height:44px;cursor:pointer;font-weight:650}button:disabled{opacity:.5;cursor:default}.secondary{background:#e8eef6;color:#002d72}.danger{background:#a52630}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.hidden{display:none!important}.muted{font-size:13px;color:#5b6c80}.alert{background:#fff5df;border:1px solid #efcf8b;padding:12px;border-radius:9px;margin-bottom:13px}.ok{color:#0e673e}.warn{color:#9a4318}.location{padding:15px 0;border-top:1px solid #dde5ed}.checks{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:9px 0}.checks.mobile{grid-template-columns:repeat(2,1fr)}.checks button{font-size:13px}.done{background:#dbefe3;color:#155a37}.tag{font-size:12px;background:#e7eff9;border-radius:20px;padding:5px 9px;display:inline-block}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.entry{padding:11px;border:1px solid #dce5ef;border-radius:9px;margin:8px 0}.photo{max-width:170px;max-height:120px;display:block;margin:8px 0}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.nav button{flex:1}small{color:#63758a} @media(max-width:650px){.split{grid-template-columns:1fr}.checks{gap:4px}.checks button{font-size:11px;padding:8px 3px}} .brand{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,48px);text-align:center}.brand img{width:clamp(44px,9vw,80px);height:auto}.brand h1{font-size:clamp(19px,3.5vw,32px);font-weight:750}.brand p{font-size:11px;letter-spacing:2px}header{padding:22px 12px}
+main{padding:22px 16px 32px}.card{padding:22px;border-radius:12px;box-shadow:0 3px 14px #002d7209}h2{color:#002d72;font-size:21px;letter-spacing:-.35px}h3{color:#002d72;margin:18px 0 8px;padding:9px 12px;background:#eef3fa;border-left:3px solid #ff5910;border-radius:4px}label{font-size:14px}input:focus,select:focus,textarea:focus{outline:2px solid #4778b7;outline-offset:1px}button:focus-visible{outline:3px solid #ff5910;outline-offset:2px}button:not(:disabled):hover{filter:brightness(.95)}#loginView{max-width:470px;margin:24px auto}#loginForm button{width:100%}#banner{background:#fff;border-color:#d8e1ec;border-left:4px solid #002d72;font-size:13px;color:#344b65}.entry{padding:15px}summary{cursor:pointer;font-weight:600;line-height:1.6}.location{padding:18px 0}.location small{display:block;line-height:1.5}.done:disabled{opacity:1}.tag{text-align:center}main>p.muted{text-align:center;font-size:11px;margin-top:24px}#records{margin-top:16px}#taskList{margin-top:14px}@media(max-width:650px){main{padding:12px}.card{padding:15px}h2{font-size:19px}}
+</style>
+</head><body><header><div class="brand"><img src="https://www.mlbstatic.com/team-logos/121.svg" alt="Mets"><div><h1>Citi Field Security Patrol</h1><p>SECURITY OPERATIONS</p></div><img src="https://www.mlbstatic.com/team-logos/121.svg" alt="Mets"></div></header><main>
+<div id="banner" class="alert">Loading…</div>
+<section id="loginView" class="card"><h2>Sign in</h2><p class="muted">Sign in with your Security account. An internet connection is required.</p><form id="loginForm"><label>Email</label><input id="email" type="email" autocomplete="username" required><label>Password</label><input id="password" type="password" autocomplete="current-password" required><button style="margin-top:12px" type="submit">Sign In</button></form><p id="loginMessage" class="warn"></p></section>
+<div id="app" class="hidden"><div class="card"><div class="row"><strong id="accountLabel"></strong><span id="syncStatus" class="tag">Connecting…</span></div><div class="nav"><button id="homeBtn" class="secondary">Patrols</button><button id="managementBtn" class="secondary hidden">Management</button><button id="syncBtn" class="secondary hidden">Save Changes</button><button id="signoutBtn" class="secondary">Sign out</button></div></div>
+<section id="homeView"><div class="card"><h2>Start New Patrol</h2><div class="split"><div><label>Supervisor</label><select id="supervisor"></select></div><div><label>Starting guard</label><select id="guard"></select></div><div><label>Shift</label><select id="shift"><option value="12am-8am">12 AM – 8 AM</option><option value="8am-4pm">8 AM – 4 PM</option><option value="4pm-12am">4 PM – 12 AM</option></select></div><div><label>Patrol log</label><select id="patrolType"><option value="tunnel">Tunnel &amp; Perimeter</option><option value="mobile">Mobile Patrol</option><option value="promenade">Promenade · Excelsior · Empire</option><option value="field">Field Level &amp; Suites</option></select></div></div><button id="startBtn" style="margin-top:12px">Start Patrol</button></div><div class="card"><h2>My Patrols</h2><div id="patrolList"></div><button id="endShiftBtn" class="danger">End Shift</button></div></section>
+<section id="patrolView" class="hidden"><div class="card"><h2 id="patrolTitle"></h2><p id="patrolMeta" class="muted"></p><label>Guard completing checks</label><select id="checkingGuard"></select><div class="nav"><button class="secondary" id="backBtn">Back to patrols</button></div></div><div class="card"><h2>Location Checks</h2><div id="locations"></div><button class="danger" id="finishBtn">Finish Patrol</button></div></section>
+<section id="managementView" class="hidden"><div class="card"><h2>Management Dashboard</h2><p class="muted">Review patrol activity, filter records and export reports.</p><div class="nav"><button id="refreshBtn">Refresh Records</button><button id="exportBtn" class="secondary">Export to Excel (CSV)</button></div><div class="split"><div><label>Shift date</label><input type="date" id="filterDate"></div><div><label>Shift</label><select id="filterShift"><option value="">All shifts</option><option>12am-8am</option><option>8am-4pm</option><option>4pm-12am</option></select></div><div><label>Guard</label><input id="filterGuard" placeholder="Any guard"></div><div><label>Supervisor</label><input id="filterSupervisor" placeholder="Any supervisor"></div></div><div id="records"></div></div><div class="card"><h2>Assign Shift Tasks</h2><p class="muted">Assign a task to a guard and review its completion status.</p><label>Assigned guard</label><select id="taskGuard"></select><label>Task description</label><textarea id="taskDescription" placeholder="Describe the task and location"></textarea><button id="assignBtn" style="margin-top:10px">Assign task</button><div id="taskList"></div></div></section>
+<div id="tasksCard" class="card"><h2>Assigned Tasks</h2><div id="guardTasks"></div></div></div><p class="muted">Presentation Preview · Pending operational approval</p></main><script src="supabase-config.js"></script><script>
+'use strict';
+let definitions=[], supervisors=[];
+async function loadConfiguration(){
+ const rows=await request('patrol_configuration?select=config_key,config_value');
+ const config=Object.fromEntries(rows.map(r=>[r.config_key,r.config_value]));
+ if(!Array.isArray(config.definitions)||config.definitions.length!==4||!Array.isArray(config.supervisors)||!config.supervisors.length) throw Error('Patrol configuration unavailable');
+ definitions=config.definitions; supervisors=config.supervisors;
+ fill('supervisor',supervisors);
+}
+async function loadGuardRoster(){
+ const rows=await request('guards?select=full_name&active=eq.true&order=full_name.asc');
+ const names=rows.map(g=>g.full_name);
+ if(!names.length)throw Error('Guard roster unavailable');
+ for(const id of ['guard','checkingGuard','taskGuard'])fill(id,names);
+}
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DB='CitiFieldV7Fresh',STORE='records',AUTH='cf_v7_auth';let db,patrols=[],tasks=[],activeId=null,session=null,role='guard',serverPatrols=[],busy=false,writing=false;
+const cfg=()=>({url:typeof SUPABASE_URL!=='undefined'?SUPABASE_URL:'',key:typeof SUPABASE_PUBLISHABLE_KEY!=='undefined'?SUPABASE_PUBLISHABLE_KEY:''});
+function banner(s){$('banner').textContent=s}function view(id){if(id==='managementView'&&role!=='management')id='homeView';['homeView','patrolView','managementView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('tasksCard').classList.toggle('hidden',id!=='homeView'||role!=='guard');window.scrollTo(0,0)}
+function dbOpen(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{r.result.createObjectStore(STORE,{keyPath:'key'})};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function dbAll(){return new Promise((resolve,reject)=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function dbPut(key,value){return new Promise((resolve,reject)=>{let t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put({key,value});t.oncomplete=resolve;t.onerror=()=>reject(t.error)})}
+async function persistPatrol(p){await dbPut('account:'+session.user.id+':patrol:'+p.id,p)}async function persistTask(t){await dbPut('account:'+session.user.id+':task:'+t.id,t)}
+
+function fill(id, names) {
+  const dropdown = $(id);
+  const previous = dropdown.value;
+  const searchable = ['guard', 'checkingGuard', 'taskGuard'].includes(id);
+  const allowOther = ['guard', 'checkingGuard'].includes(id);
+  const roster = [...new Set(names)];
+
+  function showOptions(query = '') {
+    const selected = dropdown.value;
+    const words = query.toLowerCase().trim().split(/[\s,]+/).filter(Boolean);
+
+    const matches = roster.filter(name =>
+      words.every(word => name.toLowerCase().includes(word))
+    );
+
+    dropdown.innerHTML = '';
+    dropdown.add(new Option('Select name', ''));
+
+    matches.forEach(name => {
+      dropdown.add(new Option(name, name));
+    });
+
+    if (allowOther) {
+      dropdown.add(new Option('Other – Enter Name', '__other__'));
+    }
+
+    if (matches.includes(selected)) {
+      dropdown.value = selected;
+    }
+  }
+
+  showOptions();
+
+  if (roster.includes(previous)) {
+    dropdown.value = previous;
+  }
+
+  if (!searchable) return;
+
+  let search = document.getElementById(id + 'Search');
+
+  if (!search) {
+    search = document.createElement('input');
+    search.id = id + 'Search';
+    search.type = 'search';
+    search.placeholder = 'Type first or last name...';
+    search.autocomplete = 'off';
+    search.style.width = '100%';
+    search.style.marginBottom = '6px';
+    dropdown.before(search);
+  }
+
+  search.value = '';
+
+  search.oninput = function () {
+    showOptions(this.value);
+  };
+
+  dropdown.onchange = function () {
+    if (this.value === '__other__') {
+      const name = prompt(
+        'Enter your name (Last Name, First Name):'
+      )?.trim();
+
+      if (!name || !/^[^,]+,\s*[^,]+$/.test(name)) {
+        this.value = '';
+        return;
+      }
+
+      const existing = roster.find(
+        n => n.toLowerCase() === name.toLowerCase()
+      );
+
+      const chosen = existing || name;
+
+      if (!existing) roster.push(chosen);
+
+      search.value = '';
+      showOptions();
+      this.value = chosen;
+    } else if (this.value) {
+      const chosen = this.value;
+      search.value = '';
+      showOptions();
+      this.value = chosen;
+    }
+  };
+}
+
+function defOf(type){return definitions.find(d=>d.id===type)}function areas(type){return defOf(type).sections.flatMap(([section,items])=>items.map((name,i)=>({key:section+'::'+i,section,name})))}
+function updateStatus(){let pending=patrols.filter(p=>!p.synced).length+tasks.filter(t=>!t.synced).length;$('syncStatus').textContent=(navigator.onLine?'Connected':'Disconnected')+' · '+(pending?pending+' awaiting upload':'No pending changes');banner(!navigator.onLine?'Connection lost. Reconnect to upload changes.':pending?'Changes awaiting upload…':session?'No pending changes.':'Connected · Ready to sign in.')}
+async function request(path,options={}){let {url,key}=cfg();if(!url||!key)throw Error('Supabase config missing');let headers={'apikey':key,'Content-Type':'application/json',...options.headers};if(session?.access_token)headers.Authorization='Bearer '+session.access_token;let res=await fetch(url+'/rest/v1/'+path,{...options,headers});let txt=await res.text();if(!res.ok)throw Error('Supabase '+res.status+': '+txt.slice(0,240));return txt?JSON.parse(txt):null}
+async function login(email,password){let {url,key}=cfg();if(!url||!key)throw Error('Supabase configuration not loaded');let res=await fetch(url+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'apikey':key,'Content-Type':'application/json'},body:JSON.stringify({email,password})});let data=await res.json();if(!res.ok)throw Error(data.msg||data.error_description||data.error||'Sign in failed');session=data;localStorage.setItem(AUTH,JSON.stringify(data));await determineRole();await loadConfiguration();await loadAccountData();await loadGuardRoster();showApp()}
+async function determineRole(){let rows=await request('patrol_v7_roles?select=role&user_id=eq.'+encodeURIComponent(session.user.id));role=rows?.[0]?.role;if(!['guard','management'].includes(role))throw Error('Account role not authorized');localStorage.setItem('cf_v7_verified_role',JSON.stringify({id:session.user.id,role}))}
+async function loadAccountData(){let prefix='account:'+session.user.id+':',items=await dbAll();patrols=items.filter(x=>x.key.startsWith(prefix+'patrol:')).map(x=>x.value);tasks=items.filter(x=>x.key.startsWith(prefix+'task:')).map(x=>x.value);serverPatrols=[];activeId=null;}
+function showApp(){$('loginView').classList.add('hidden');$('app').classList.remove('hidden');$('accountLabel').textContent=role==='management'?'Management account':'Guard account';$('managementBtn').classList.toggle('hidden',role!=='management');$('syncBtn').classList.toggle('hidden',role!=='management');view('homeView');renderHome();renderTasks();updateStatus()}function renderHome(){let c=$('patrolList');c.innerHTML=patrols.length?'':'<p class="muted">No patrols on this device. Start a patrol to begin.</p>';for(let p of [...patrols].reverse()){let e=document.createElement('div');e.className='entry';e.innerHTML=`<strong>${esc(defOf(p.type)?.title||p.type)}</strong><p class="muted">${esc(p.guard)} · ${esc(p.shift)} · ${p.finished?'Finished':'Active'} · ${p.synced?'Saved':'Awaiting upload'}</p>`;let b=document.createElement('button');b.className='secondary';b.textContent='Open Patrol';b.onclick=()=>openPatrol(p.id);e.append(b);c.append(e)}}
+function current(){return patrols.find(p=>p.id===activeId)}function openPatrol(id){activeId=id;let p=current();if(!p)return;view('patrolView');$('patrolTitle').textContent=defOf(p.type).title;$('patrolMeta').textContent=p.guard+' · '+p.supervisor+' · '+p.shift+' · '+new Date(p.started).toLocaleString();$('checkingGuard').value=p.guard;$('finishBtn').disabled=p.finished;renderLocations()}
+
+function renderLocations() {
+  let p = current(), c = $('locations');
+  c.innerHTML = '';
+  let sec = '';
+
+  for (let a of areas(p.type)) {
+    if (a.section !== sec) {
+      sec = a.section;
+      let h = document.createElement('h3');
+      h.textContent = sec;
+      c.append(h);
+    }
+
+    let data = p.locations[a.key] || {
+      checks: {}, comment: '', photo: null
+    };
+
+    let d = document.createElement('div');
+    d.className = 'location';
+
+    let h = document.createElement('strong');
+    h.textContent = a.name;
+    d.append(h);
+
+    let buttons = document.createElement('div');
+    buttons.className = 'checks' +
+      (p.type === 'mobile' ? ' mobile' : '');
+
+    for (let n = 1; n <= (p.type === 'mobile' ? 2 : 4); n++) {
+      let b = document.createElement('button');
+      let record = data.checks[n];
+
+      b.textContent = record ? 'Check ' + n + ' ✓' : 'Check ' + n;
+      b.className = record ? 'done' : '';
+      b.disabled = !!record || p.finished;
+      b.onclick = () => recordCheck(a.key, n);
+      buttons.append(b);
+
+      if (record) {
+        let s = document.createElement('small');
+        s.textContent = ' #' + n + ' ' +
+          new Date(record.time).toLocaleString() +
+          ' · ' + record.guard;
+        d.append(s);
+      }
+    }
+
+    d.append(buttons);
+
+    let label = document.createElement('label');
+    label.textContent = 'Comments';
+    d.append(label);
+
+    let note = document.createElement('textarea');
+    note.value = data.comment || '';
+    note.disabled = p.finished;
+    d.append(note);
+
+    let file = document.createElement('input');
+    file.type = 'file';
+    file.accept = 'image/*';
+    file.style.display = 'none';
+    file.disabled = p.finished || !!data.photo;
+    d.append(file);
+
+    let actions = document.createElement('div');
+    actions.style.display = 'flex';
+    actions.style.alignItems = 'center';
+    actions.style.justifyContent = 'space-between';
+    actions.style.gap = '8px';
+    actions.style.marginTop = '8px';
+
+    let photoBtn = document.createElement('button');
+    photoBtn.type = 'button';
+    photoBtn.className = 'secondary';
+    photoBtn.textContent = data.photo ? '✓ Photo Saved' : '📷 Add Photo';
+    photoBtn.style.width = 'auto';
+    photoBtn.disabled = p.finished || !!data.photo;
+    photoBtn.onclick = () => file.click();
+
+    file.onchange = () => { if (!file.files.length) return; if(writing){alert('Please wait for the current save, then select the photo again.');file.value='';return;} photoBtn.textContent='Saving photo…'; save.click(); };
+
+    let save = document.createElement('button');
+    save.type = 'button';
+    save.className = 'secondary';
+    save.textContent = 'Save';
+    save.style.width = 'auto';
+    save.disabled = p.finished;
+
+    save.onclick = async () => {
+      if(writing)return;writing=true;save.disabled = true;
+      try {
+        let nextPhoto = data.photo;
+
+        if (file.files[0]) {
+          nextPhoto = await compressImage(file.files[0]);
+        }
+
+        let copy = structuredClone(p);
+        copy.locations[a.key] ||= {
+          checks: {}, comment: '', photo: null
+        };
+
+        copy.locations[a.key].comment = note.value;
+        copy.locations[a.key].photo = nextPhoto;
+        copy.synced = false;
+
+        await persistPatrol(copy);
+        Object.assign(p, copy);
+
+        renderLocations();
+        updateStatus();
+
+        if (navigator.onLine) syncAll();
+      } catch (e) {
+        alert(e.message);
+        save.disabled = p.finished;
+      } finally {writing=false;}
+    };
+
+    actions.append(photoBtn, save);
+    d.append(actions);
+
+    if (data.photo) {
+      let img = document.createElement('img');
+      img.className = 'photo';
+      img.src = data.photo;
+      img.alt = 'Saved location photo';
+      d.append(img);
+    }
+
+    c.append(d);
+  }
+}
+
+function compressImage(file){return new Promise((resolve,reject)=>{let img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{let scale=Math.min(1,1200/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);resolve(canvas.toDataURL('image/jpeg',.65))};img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Could not read photo'))};img.src=url})}
+async function recordCheck(key,n){if(writing)return;let p=current(),guard=$('checkingGuard').value;if(!guard)return alert('Select the guard completing the check');if(p.finished||p.locations[key]?.checks?.[n])return;let copy=structuredClone(p);copy.locations[key]||={checks:{},comment:'',photo:null};copy.locations[key].checks[n]={id:crypto.randomUUID(),time:new Date().toISOString(),guard};copy.synced=false;writing=true;try{await persistPatrol(copy);Object.assign(p,copy);renderLocations();updateStatus();if(navigator.onLine)syncAll()}catch(e){alert('Check was not saved: '+e.message)}finally{writing=false}}
+async function startPatrol(){let guard=$('guard').value,supervisor=$('supervisor').value;if(!guard||!supervisor)return alert('Select guard and supervisor');let p={id:crypto.randomUUID(),guard,supervisor,shift:$('shift').value,type:$('patrolType').value,started:new Date().toISOString(),finished:false,locations:{},synced:false};try{await persistPatrol(p);patrols.push(p);openPatrol(p.id);updateStatus();if(navigator.onLine)syncAll()}catch(e){alert('Could not save patrol: '+e.message)}}
+async function finish(){if(writing)return;let p=current();if(!p||p.finished||!confirm('Finish this patrol?'))return;let copy={...p,finished:true,finishedAt:new Date().toISOString(),synced:false};try{await persistPatrol(copy);Object.assign(p,copy);view('homeView');renderHome();updateStatus();if(navigator.onLine)syncAll()}catch(e){alert(e.message)}}
+function taskUI(t,manage=false){let e=document.createElement('div');e.className='entry';e.innerHTML=`<strong>${esc(t.guard)}</strong><p>${esc(t.description)}</p><p class="muted">${t.done?'Completed':'Open'} · ${t.synced?'Saved':'Awaiting upload'} ${esc(t.doneAt?new Date(t.doneAt).toLocaleString():'')}</p>`;if(t.photo){let img=document.createElement('img');img.className='photo';img.src=t.photo;e.append(img)}if(!t.done&&role==='guard'){let f=document.createElement('input');f.type='file';f.accept='image/*';let b=document.createElement('button');b.textContent='Mark complete';b.onclick=async()=>{b.disabled=true;try{let c={...t,done:true,doneAt:new Date().toISOString(),synced:false};if(f.files[0])c.photo=await compressImage(f.files[0]);await persistTask(c);Object.assign(t,c);renderTasks();updateStatus();syncAll()}catch(err){alert(err.message);b.disabled=false}};e.append(f,b)}return e}
+function renderTasks(){let a=$('guardTasks'),b=$('taskList');a.innerHTML='';b.innerHTML='';for(let t of tasks){if(role==='management')b.append(taskUI(t,true));else a.append(taskUI(t))}if(!a.children.length)a.innerHTML='<p class="muted">No assigned tasks to display.</p>'}
+async function assign(){if(role!=='management')return;let guard=$('taskGuard').value,description=$('taskDescription').value.trim();if(!guard||!description)return alert('Choose a guard and enter a task');let t={id:crypto.randomUUID(),guard,description,createdAt:new Date().toISOString(),done:false,synced:false};await persistTask(t);tasks.push(t);$('taskDescription').value='';renderTasks();updateStatus();syncAll()}
+
+async function refreshTasks() {
+  if (!session || !navigator.onLine) return;
+
+  let rows = await request(
+    'patrol_v7_tasks?select=payload&order=updated_at.desc&limit=1000'
+  );
+
+  for (let row of rows) {
+    let incoming = {...row.payload, synced: true};
+    let existing = tasks.find(t => t.id === incoming.id);
+
+    if (!existing) {
+      await persistTask(incoming);
+      tasks.push(incoming);
+    } else if (existing.synced) {
+      await persistTask(incoming);
+      Object.assign(existing, incoming);
+    }
+  }
+
+  renderTasks();
+  updateStatus();
+}
+async function syncAll(){if(busy||!navigator.onLine||!session)return;busy=true;try{await ensureSession();for(let p of patrols.filter(x=>!x.synced)){let snapshot=JSON.stringify(p);await request('patrol_v7_records?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:p.id,owner_id:session.user.id,payload:JSON.parse(snapshot),updated_at:new Date().toISOString()})});if(JSON.stringify(p)===snapshot){p.synced=true;await persistPatrol(p)}}for(let t of tasks.filter(x=>!x.synced)){if(t.done){let rows=await request('patrol_v7_tasks?id=eq.'+encodeURIComponent(t.id),{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({payload:t,updated_at:new Date().toISOString()})});if(!rows?.length)throw Error('Task completion not saved')}else{if(role!=='management')continue;await request('patrol_v7_tasks?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({id:t.id,owner_id:session.user.id,payload:t,updated_at:new Date().toISOString()})})}t.synced=true;await persistTask(t)}await refreshTasks();updateStatus();if(!patrols.some(p=>!p.synced)&&!tasks.some(t=>!t.synced))banner('All changes saved.');}catch(e){updateStatus();banner('Changes could not be uploaded. Check your connection or sign in again.');console.error(e)}finally{busy=false;renderHome();renderTasks()}}
+async function ensureSession(){if(!session?.expires_at||Date.now()/1000<session.expires_at-60)return;let {url,key}=cfg();let res=await fetch(url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh_token})});let data=await res.json();if(!res.ok)throw Error('Session expired. Sign in again to sync.');session=data;localStorage.setItem(AUTH,JSON.stringify(data))}
+async function refreshRecords(){if(role!=='management')return;try{await ensureSession();let rows=await request('patrol_v7_records?select=payload&order=updated_at.desc&limit=1000');serverPatrols=rows.map(x=>x.payload);await refreshTasks();renderTasks();renderRecords()}catch(e){banner('Could not refresh records. Please try again.');console.error(e)}}
+function allRecords(){if(role!=='management')return [];let m=new Map(serverPatrols.map(p=>[p.id,p]));patrols.forEach(p=>m.set(p.id,p));return [...m.values()]}
+function filteredRecords(){let date=$('filterDate').value,shift=$('filterShift').value,g=$('filterGuard').value.toLowerCase(),sup=$('filterSupervisor').value.toLowerCase();return allRecords().filter(p=>(!date||new Date(p.started).toLocaleDateString('en-CA',{timeZone:'America/New_York'})===date)&&(!shift||p.shift===shift)&&(!g||[p.guard,...Object.values(p.locations||{}).flatMap(l=>Object.values(l.checks||{}).map(c=>c.guard))].some(n=>String(n).toLowerCase().includes(g)))&&(!sup||String(p.supervisor).toLowerCase().includes(sup)))}
+function renderRecords(){let c=$('records');c.innerHTML='';if(role!=='management')return;for(let p of filteredRecords()){let e=document.createElement('details');e.className='entry';let h=document.createElement('summary');let checks=Object.values(p.locations||{}).reduce((n,l)=>n+Object.keys(l.checks||{}).length,0);h.textContent=`${defOf(p.type)?.title||p.type} · ${p.guard} · ${p.supervisor} · ${new Date(p.started).toLocaleString()} · ${p.shift} · ${checks} checks · ${p.finished?'Finished':'Active'}`;e.append(h);for(let a of areas(p.type)){let d=p.locations?.[a.key]||{},line=document.createElement('div');line.className='location';line.innerHTML='<strong>'+esc(a.name)+'</strong>';for(let n=1;n<=(p.type==='mobile'?2:4);n++){let r=d.checks?.[n],v=document.createElement('p');v.className='muted';v.textContent='Check '+n+': '+(r?new Date(r.time).toLocaleString()+' · '+r.guard:'Not recorded');line.append(v)}if(d.comment){let v=document.createElement('p');v.textContent=d.comment;line.append(v)}if(d.photo){let img=document.createElement('img');img.className='photo';img.src=d.photo;line.append(img)}e.append(line)}c.append(e)}if(!c.children.length)c.textContent='No patrol records match your selection.'}
+function csv(){if(role!=='management')return;let tz='America/New_York',date=t=>new Date(t).toLocaleDateString('en-US',{timeZone:tz}),time=t=>new Date(t).toLocaleTimeString('en-US',{timeZone:tz});let rows=[['Shift Date','Shift','Patrol Type','Supervisor','Starting Guard','Location','Check Number','Checking Guard','Check Date','Check Time','Check Status','Comment','Has Photo','Patrol Status','Patrol ID']];for(let p of filteredRecords())for(let a of areas(p.type)){let d=p.locations?.[a.key]||{};for(let n=1;n<=(p.type==='mobile'?2:4);n++){let r=d.checks?.[n];rows.push([date(p.started),p.shift,defOf(p.type)?.title||p.type,p.supervisor,p.guard,a.name,n,r?.guard||'',r?date(r.time):'',r?time(r.time):'',r?'Recorded':'Not Recorded',d.comment||'',d.photo?'Yes':'No',p.finished?'Finished':'Active',p.id])}}let content='\uFEFF'+rows.map(r=>r.map(v=>{let x=String(v??'');if(/^[\s]*[=+@-]/.test(x))x="'"+x;return '"'+x.replaceAll('"','""')+'"'}).join(',')).join('\r\n');let url=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='CitiField_Patrol_Management.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function init(){try{db=await dbOpen();patrols=[];tasks=[];localStorage.removeItem('cf_guard_roster');let saved=localStorage.getItem(AUTH);if(saved&&navigator.onLine){try{session=JSON.parse(saved);await ensureSession();await determineRole();await loadConfiguration();await loadAccountData();await loadGuardRoster();showApp();syncAll()}catch(e){session=null;localStorage.removeItem(AUTH);banner('Please sign in again: '+e.message)}}else if(!navigator.onLine){banner('Connect to the internet to sign in.');return}updateStatus()}catch(e){banner('Storage unavailable: '+e.message);$('loginForm').querySelector('button').disabled=true}}
+$('loginForm').onsubmit=async e=>{e.preventDefault();$('loginMessage').textContent='Signing in…';try{await login($('email').value,$('password').value);$('loginMessage').textContent='';syncAll()}catch(err){session=null;role='guard';localStorage.removeItem(AUTH);localStorage.removeItem('cf_v7_verified_role');$('loginMessage').textContent=err.message}};
+for(let id of ['filterDate','filterShift','filterGuard','filterSupervisor'])$(id).oninput=renderRecords;$('endShiftBtn').onclick=async()=>{let open=patrols.filter(p=>!p.finished);if(!open.length)return alert('No active patrols on this device.');if(!confirm('Finish all '+open.length+' active patrols on this device?'))return;for(let p of open){let copy={...p,finished:true,finishedAt:new Date().toISOString(),synced:false};await persistPatrol(copy);Object.assign(p,copy)}renderHome();updateStatus();syncAll()};$('startBtn').onclick=startPatrol;$('backBtn').onclick=()=>{view('homeView');renderHome()};$('finishBtn').onclick=finish;$('homeBtn').onclick=()=>{view('homeView');renderHome()};$('managementBtn').onclick=()=>{if(role!=='management')return;view('managementView');renderRecords();refreshRecords()};$('syncBtn').onclick=syncAll;$('refreshBtn').onclick=refreshRecords;$('exportBtn').onclick=csv;$('assignBtn').onclick=assign;$('signoutBtn').onclick=()=>{if(busy||writing)return alert('Please wait for saving or syncing to finish.');session=null;role='guard';definitions=[];supervisors=[];for(const id of ['supervisor','guard','checkingGuard','taskGuard'])fill(id,[]);patrols=[];tasks=[];serverPatrols=[];activeId=null;for(let id of ['records','taskList','guardTasks','locations','patrolList'])$(id).replaceChildren();$('taskDescription').value='';$('password').value='';view('homeView');$('managementBtn').classList.add('hidden');$('syncBtn').classList.add('hidden');localStorage.removeItem(AUTH);localStorage.removeItem('cf_v7_verified_role');$('app').classList.add('hidden');$('loginView').classList.remove('hidden');banner('You have signed out.')};window.addEventListener('online',()=>{updateStatus();syncAll()});window.addEventListener('offline',updateStatus);init();
+setInterval(() => {
+  if (session && navigator.onLine && !busy && !writing) {
+    syncAll();
+  }
+}, 15000);
+</script></body></html>
